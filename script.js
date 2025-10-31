@@ -1,12 +1,42 @@
+const RANDOM_API_KEY = "8ouKiDdT9S4xjCWJcP4Uxg==q5rAFPNSaY4firNH";
+
 let quoteField = document.getElementById("quote");
 let authorField = document.getElementById("author");
-let dadVariants=["your dad","my dad","his dad","her dad","their dad","our dad","your dog's dad","the neighbour's dad","the postman's dad","the milkman's dad","the pizza guy's dad","the teacher's dad","the plumber's dad","the electrician's dad","the boss's dad","the intern's dad","the king's dad","the queen's dad","the president's dad","the alien's dad","the robot's dad","the AI's dad","the fish's dad","the cat's dad","the dog's dad","the chef's dad","the pilot's dad","the mechanic's dad","the barber's dad","the gamer’s dad","the coder's dad","the baker's dad","the firefighter's dad","the policeman's dad","the magician's dad","the neighbour's neighbour's dad","the ghost's dad","the vampire's dad","the werewolf's dad","the wizard's dad","the knight's dad","the dragon's dad","the troll's dad","the giant's dad","the clown's dad","the comedian's dad","the actor's dad","the singer's dad","the drummer's dad","the guitarist's dad","the librarian's dad","the scientist's dad","the astronaut's dad","the farmer's dad","the surfer's dad","the skater's dad","the hiker's dad","the biker's dad","the fisherman's dad","the sailor's dad","the diver's dad","the cook's dad","the bartender's dad","the waiter’s dad","the cashier's dad","the banker’s dad","the dentist's dad","the doctor’s dad","the nurse’s dad","the painter's dad","the sculptor's dad","the photographer's dad","the YouTuber's dad","the streamer’s dad","the influencer's dad","the carpenter's dad","the tailor's dad","the soldier's dad","the spy's dad","the detective's dad","the superhero's dad","the villain's dad","the narrator's dad","the developer's dad","the designer's dad","the tester's dad","the intern’s dad"];
-
+let variants = [
+  "your", "my", "his", "her", "their", "our", "your dog's", "the neighbour's",
+  "the postman's", "the milkman's", "the pizza guy's", "the teacher's",
+  "the plumber's", "the electrician's", "the boss's", "the intern's",
+  "the king's", "the queen's", "the president's", "the alien's", "the robot's",
+  "the AI's", "the fish's", "the cat's", "the dog's", "the chef's",
+  "the pilot's", "the mechanic's", "the barber's", "the gamer’s", "the coder's",
+  "the baker's", "the firefighter's", "the policeman's", "the magician's",
+  "the neighbour's neighbour's", "the ghost's", "the vampire's",
+  "the werewolf's", "the wizard's", "the knight's", "the dragon's",
+  "the troll's", "the giant's", "the clown's", "the comedian's", "the actor's",
+  "the singer's", "the drummer's", "the guitarist's", "the librarian's",
+  "the scientist's", "the astronaut's", "the farmer's", "the surfer's",
+  "the skater's", "the hiker's", "the biker's", "the fisherman's",
+  "the sailor's", "the diver's", "the cook's", "the bartender's",
+  "the waiter’s", "the cashier's", "the banker’s", "the dentist's",
+  "the doctor’s", "the nurse’s", "the painter's", "the sculptor's",
+  "the photographer's", "the YouTuber's", "the streamer’s", "the influencer's",
+  "the carpenter's", "the tailor's", "the soldier's", "the spy's",
+  "the detective's", "the superhero's", "the villain's", "the narrator's",
+  "the developer's", "the designer's", "the tester's", "the intern’s"
+];
 async function generalQuote(){
-    let response = await fetch("http://api.quotable.io/random");
+    let response = await fetch("https://api.api-ninjas.com/v2/randomquotes", {
+        headers: {
+            "X-Api-Key": RANDOM_API_KEY
+        }
+    });
     let data = await response.json();
-    quoteField.innerHTML = data.content;
-    authorField.innerHTML = data.author;
+    quoteField.innerHTML = data[0].quote;
+    if (data[0].author === ""){
+        authorField.innerHTML = "Unknown Author";
+    } else {
+    authorField.innerHTML = "~ " + data[0].author + " ~";
+    }
 }
 
 async function dadJoke(){
@@ -17,8 +47,16 @@ async function dadJoke(){
     });
     let data = await response.json();
     quoteField.innerHTML = data.joke;
-    authorField.innerHTML = dadVariants[Math.floor(Math.random() * dadVariants.length)];
+    authorField.innerHTML = "~ " + variants[Math.floor(Math.random() * variants.length)] + " dad " + " ~";
+}
+
+async function catFact(){
+    let response = await fetch("https://meowfacts.herokuapp.com/");
+    let data = await response.json();
+    quoteField.innerHTML = data.data[0];
+    authorField.innerHTML = "~ " + variants[Math.floor(Math.random() * variants.length)] + " cat" + " ~";
 }
 
 document.querySelector("#generalBtn").addEventListener("click", generalQuote);
 document.querySelector("#dadBtn").addEventListener("click", dadJoke);
+document.querySelector("#catBtn").addEventListener("click", catFact);
