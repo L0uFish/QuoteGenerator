@@ -57,6 +57,14 @@ async function catFact(){
     authorField.innerHTML = "~ " + variants[Math.floor(Math.random() * variants.length)] + " cat" + " ~";
 }
 
+async function dogFact(){
+    let response = await fetch("https://dogapi.dog/api/v2/facts?limit=1");
+    let data = await response.json();
+    quoteField.innerHTML = data.data[0].attributes.body;
+    authorField.innerHTML = "~ " + variants[Math.floor(Math.random() * variants.length)] + " Dog" + " ~";
+}
+
 document.querySelector("#generalBtn").addEventListener("click", generalQuote);
 document.querySelector("#dadBtn").addEventListener("click", dadJoke);
 document.querySelector("#catBtn").addEventListener("click", catFact);
+document.querySelector("#dogBtn").addEventListener("click", dogFact);
